@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+
+# Django
+*.log
+*.pot
+*.mo
+db.sqlite3
+media/
+
+# Migrations cache
+*/migrations/__pycache__/
+*book/migrations/
+
+# Environments
+.env
+*.env
+venv/
+env/
+ENV/
+.venv/
+
+# Static (collected)
+staticfiles/
+
+# Editors/OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,50 @@
+{% extends 'book/base.html' %}
+
+{% block title %}Home - BookReview{% endblock %}
+
+{% block content %}
+<div class="jumbotron bg-light p-5 rounded-lg">
+    <h1 class="display-4">Welcome to BookReview!</h1>
+    <p class="lead">Discover, review, and share your favorite books.</p>
+    <hr class="my-4">
+    <p>Browse our collection or add your own books to review.</p>
+    <a class="btn btn-primary btn-lg" href="" role="button">Browse Books</a>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-4">
+        <h3>Top Rated</h3>
+        {% for book in top_rated %}
+            <div class="card mb-3">
+                <div class="card-body">
+                    <!-- <h5 class="card-title">{{ book.title }}</h5> -->
+                    <!-- <div class="rating">★ {{ book.average_rating|default:"-" }}/5</div> -->
+                    <a href="" class="btn btn-sm btn-outline-primary">View</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    
+    <div class="col-md-4">
+        <h3>Recently Added</h3>
+        {% for book in recent_books %}
+            <div class="card mb-3">
+                <div class="card-body">
+                    <!-- <h5 class="card-title">{{ book.title }}</h5> -->
+                    <!-- <p class="card-text text-muted">Added {{ book.created_at|timesince }} ago</p> -->
+                    <a href="" class="btn btn-sm btn-outline-primary">View</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    
+    <div class="col-md-4">
+        <h3>Categories</h3>
+        <div class="list-group">
+            {% for category in categories %}
+                <!-- <a href="#" class="list-group-item list-group-item-action">{{ category.name }}</a> -->
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

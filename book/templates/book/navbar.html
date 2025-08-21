@@ -1,0 +1,34 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'home' %}">BookReview</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">              
+                <!-- Books Link -->
+                <li class="nav-item">
+                    <a class="nav-link {% if 'book_list' in request.resolver_match.url_name %}active{% endif %}" 
+                       href="{% url 'book_list' %}">
+                        Books
+                    </a>
+                </li>
+                
+                <!-- Create Book Link -->
+                <li class="nav-item">
+                    <a class="nav-link {% if 'book_create' in request.resolver_match.url_name %}active{% endif %}" 
+                       href="{% url 'book_create' %}">
+                        Create Book
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Search -->
+            <form class="d-flex" action="" method="GET">
+                <input class="form-control me-2" type="search" placeholder="Search books..." name="q" required>
+                <button class="btn btn-outline-light" type="submit">Search</button>
+            </form>
+        </div>
+    </div>
+</nav>

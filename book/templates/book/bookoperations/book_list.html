@@ -1,0 +1,95 @@
+{% extends 'book/base.html' %}
+
+{% block title %}All Books - BookReview{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-0">
+        <h1>Books Catalog</h1>
+    </div>
+
+    <!-- Search and Filter Row -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+        </div>
+        <div class="col-md-6 text-md-end">
+            <div class="dropdown">
+                <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="genreDropdown" data-bs-toggle="dropdown">
+                    {% if request.GET.genre %}Genre: {{ request.GET.genre }}{% else %}All Genres{% endif %}
+                </button>
+                <ul class="dropdown-menu" style="max-height: 250px; overflow-y: auto;">
+                    <li><a class="dropdown-item" href="?">All Genres</a></li>
+                    {% for genre in genres %}
+                    <li><a class="dropdown-item" href="?genre={{ genre.name }}">{{ genre.name }}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Books Cards -->
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-4">
+        {% for book in books %}
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                    {% if book.cover_image %}
+                    <img src="{{ book.cover_image.url }}" alt="{{ book.title }}" class="img-fluid h-100" style="object-fit: contain;">
+                    {% else %}
+                    <i class="bi bi-book text-muted" style="font-size: 3rem;"></i>
+                    {% endif %}
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">{{ book.title|truncatechars:30 }}</h5>
+                    <h6 class="card-subtitle mb-2 text-muted">{{ book.author|truncatechars:30 }}</h6>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="badge bg-secondary">{{ book.genre }}</span>
+                        <div>
+                            <span class="text-warning">★</span>
+                            <span>{{ book.avg_rating|default:"-" }}/5</span>
+                        </div>
+                    </div>
+                    <p class="card-text text-muted small">
+                        {% if book.publish_date %}
+                        Published: {{ book.publish_date|date:"Y" }}
+                        {% else %}
+                        Publication date not available
+                        {% endif %}
+                    </p>
+                </div>
+                <div class="card-footer bg-white border-top-0">
+                    <div class="d-flex justify-content-end text-end">
+                        <a href="{% url 'book_detail' book.id %}" class="btn btn-sm btn-primary">
+                            <i class="bi bi-eye"></i> View Detail
+                        </a>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info">
+                No books found. <a href="{% url 'book_create' %}">Add the first book!</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    
+    
+</div>
+
+<style>
+    .card {
+        transition: transform 0.2s ease-in-out;
+    }
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    .card-img-top {
+        overflow: hidden;
+    }
+</style>
+{% endblock %}
